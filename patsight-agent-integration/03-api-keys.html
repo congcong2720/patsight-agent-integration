@@ -56,8 +56,8 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     ['一条 Agent Skill 覆盖 PatSight、MolValley、SAR Insight。', 'One Agent Skill covers PatSight, MolValley and SAR Insight.'],
     ['研发团队 · 演示租户', 'R&D team · Demo tenant'], ['首页', 'Home'], ['用户中心', 'User center'], ['帮助中心', 'Help center'], ['演示用户', 'Demo user'], ['研', 'D'], ['PatSight 官网', 'PatSight website'],
     ['产品模块', 'Product modules'], ['Agent Skill 页签', 'Agent Skill tabs'], ['展开侧栏', 'Expand sidebar'], ['收起侧栏', 'Collapse sidebar'],
-    ['在 AI Agent 中调用这些能力', 'Use these capabilities in your AI Agent'],
-    ['复制安装说明并配置 API Key，即可在自己的 Agent 中按需调用。任务与结果仍可在对应模块中查看。', 'Copy the installation instructions and configure an API key to call these capabilities from your AI Agent. Tasks and results remain available in the corresponding module.'],
+    ['在 Agent 中调用这些能力', 'Use these capabilities in your Agent'],
+    ['复制安装说明并配置 API Key，即可在自己的 Agent 中按需调用。任务与结果仍可在对应模块中查看。', 'Copy the installation instructions and configure an API key to call these capabilities from your Agent. Tasks and results remain available in the corresponding module.'],
     ['使用步骤', 'GETTING STARTED'], ['复制安装说明', 'Copy instructions'], ['配置 API Key', 'Configure API key'],
     ['发送给你的 Agent，按说明安装 Agent Skill。', 'Send the instructions to your Agent to install the Agent Skill.'],
     ['前往 API Key 管理创建 Key，并在本地环境配置。', 'Create an API key in API keys and configure it in your local environment.'],
@@ -97,10 +97,10 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     capability: ['结构与活性提取', 'Structures & activities'],
     caseTitle: ['一句话，整理专利中的结构与活性', 'Turn a patent into structured compound and activity data'],
     summary: ['让 Agent 调用 PatSight，提取化合物结构与活性数据，并整理成便于核对的结果。', 'Ask your Agent to use PatSight to extract compound structures and activity data into results you can review.'],
-    prompt: ['“请调用 PatSight，提取这篇专利中的化合物结构与活性数据，并保留来源。”', '“Use PatSight to extract compound structures and activity data from this patent, keeping the source references.”'],
+    prompt: ['“请调用 PatSight，提取这5篇专利中的化合物结构与活性数据。”', '“Use PatSight to extract compound structures and activity data from these 5 patents.”'],
     install: ['安装 Agent Skill', 'Install Agent Skill'], key: ['配置 Key', 'Configure key'], task: ['发起任务', 'Run a task'], result: ['查看结果', 'Review results'],
     watch: ['观看演示', 'Watch demo'], watchFull: ['查看完整演示', 'View full demo'],
-    posterPrompt: ['提取这篇专利中的结构与活性数据', 'Extract compound and activity data from this patent'],
+    posterPrompt: ['提取这5篇专利中的结构与活性数据', 'Extract compound and activity data from these 5 patents'],
     ready: ['结果已整理 · 示例数据', 'Results ready · Sample data'], compound: ['化合物', 'Compound'], activity: ['活性', 'Activity'], source: ['来源', 'Source'],
     playerCaption: ['从安装到获得结果', 'From installation to results'], videoNote: ['交互演示 · 非实录视频', 'Interactive demo · Not a recorded video'],
     reaction: ['反应信息整理', 'Organize reaction information'], reactionDesc: ['从专利中整理反应信息及相关结构，便于核对与后续分析。', 'Organize reaction information and associated structures from a patent for review.'], reactionNote: ['场景示意 · 路线覆盖以实际支持为准', 'Illustrative scenario · Route coverage depends on availability'],
@@ -109,7 +109,7 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     dialogTitle: ['Agent Skill：从接入到结果', 'Agent Skill: from setup to results'], close: ['关闭演示', 'Close demo'],
     pause: ['暂停', 'Pause'], play: ['播放', 'Play'], replay: ['重新播放', 'Replay'], seek: ['演示进度', 'Demo progress'],
     footer: ['仅为流程占位演示，未执行安装、真实计算或扣费。', 'Storyboard placeholder only. No installation, live computation or billing occurs.'],
-    start: ['获取安装说明 →', 'Get instructions →'], installHeading: ['将 Agent Skill 安装到你的 AI Agent', 'Install the Agent Skill in your AI Agent'],
+    start: ['获取安装说明 →', 'Get instructions →'], installHeading: ['将 Agent Skill 安装到你的 Agent', 'Install the Agent Skill in your Agent'],
     installDesc: ['将正式安装说明交给支持执行工具的 Agent，按说明完成安装。此处仅展示流程，不提供安装命令。', 'Give the official instructions to an Agent that supports tool execution. This placeholder does not provide installation commands.'],
     installSuccess: ['✓ 安装完成（流程示意）', '✓ Installation complete (illustration)'],
     keyHeading: ['在本地配置 API Key', 'Configure an API key locally'], keyDesc: ['在 API Key 管理中创建 Key，并按正式说明在本地配置。不要把真实 Key 发到对话中。', 'Create a key in API keys and configure it locally using the official instructions. Never paste real keys into chat.'], keySuccess: ['✓ 本地配置完成（流程示意）', '✓ Local configuration complete (illustration)'],
@@ -151,13 +151,12 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
   let trigger;
   const caseMarkup = () => '<section class="ps-cases' + (backend ? ' ps-backend' : '') + '" id="agent-cases" aria-labelledby="ps-case-title">' +
     '<div class="ps-case-heading"><div><span class="ps-kicker">AGENT IN ACTION</span><h2 id="ps-case-title" data-ps-label="' + (backend ? 'backendTitle' : 'title') + '">' + label(backend ? 'backendTitle' : 'title') + '</h2>' + slot(backend ? 'backendSubtitle' : 'subtitle', 'p') + '</div></div>' +
-    '<div class="ps-case-feature"><div class="ps-case-copy"><span class="ps-case-label" data-ps-label="capability">' + label('capability') + '</span>' + slot('caseTitle', 'h3') + slot('summary', 'p') + '<blockquote class="ps-prompt" data-ps-label="prompt">' + escaped(label('prompt')) + '</blockquote>' +
-    '<div class="ps-case-flow">' + slot('install') + '<i aria-hidden="true">→</i>' + slot('key') + '<i aria-hidden="true">→</i>' + slot('task') + '<i aria-hidden="true">→</i>' + slot('result') + '</div><button class="ps-demo-link" type="button" data-ps-open><span aria-hidden="true">▷</span>' + slot('watchFull') + '</button></div>' +
-    '<button class="ps-case-poster" type="button" data-ps-open aria-label="' + label('watchFull') + '"><div class="ps-poster-screen"><div class="ps-screen-bar"><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><b>YOUR AGENT × PATSIGHT</b></div><div class="ps-screen-user" data-ps-label="posterPrompt">' + label('posterPrompt') + '</div><div class="ps-screen-status">✓ ' + slot('ready') + '</div><div class="ps-poster-table">' + slot('compound', 'b') + slot('activity', 'b') + slot('source', 'b') + '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="ps-poster-overlay"><span class="ps-play-icon" aria-hidden="true">▶</span><div class="ps-poster-caption">' + slot('playerCaption', 'strong') + slot('videoNote', 'small') + '</div></div></button></div>' +
+    '<div class="ps-case-feature"><div class="ps-case-copy"><span class="ps-case-label" data-ps-label="capability">' + label('capability') + '</span>' + slot('caseTitle', 'h3') + slot('summary', 'p') + '<blockquote class="ps-prompt" data-ps-label="prompt">' + escaped(label('prompt')) + '</blockquote>' + '<div class="ps-case-flow">' + slot('install') + '<i aria-hidden="true">→</i>' + slot('key') + '<i aria-hidden="true">→</i>' + slot('task') + '<i aria-hidden="true">→</i>' + slot('result') + '</div><button class="ps-demo-link" type="button" data-ps-open><span aria-hidden="true">▷</span>' + slot('watchFull') + '</button></div>' +
+    '<button class="ps-case-poster" type="button" data-ps-open aria-label="' + label('watchFull') + '"><div class="ps-poster-screen"><div class="ps-screen-bar"><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><b>YOUR AGENT × PATSIGHT</b></div><div class="ps-screen-user" data-ps-label="posterPrompt">' + label('posterPrompt') + '</div><div class="ps-screen-status">✓ ' + slot('ready') + '</div><div class="ps-poster-table">' + slot('compound', 'b') + slot('activity', 'b') + slot('source', 'b') + '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="ps-poster-overlay"><span class="ps-play-icon" aria-hidden="true">▶</span></div></button></div>' +
     (backend ? '' : '<div class="ps-case-related">' + ['reaction','vision','iupac'].map(key => '<article class="ps-case-mini">' + slot(key, 'h3') + slot(key + 'Desc', 'p') + slot(key + 'Note', 'small') + '</article>').join('') + '</div>') + '</section>';
-  const dialogMarkup = () => '<dialog class="ps-demo-dialog" id="ps-demo-dialog" aria-labelledby="ps-demo-title"><div class="ps-demo-top"><h2 id="ps-demo-title" data-ps-label="dialogTitle">' + label('dialogTitle') + '</h2><button class="ps-close" type="button" data-ps-close aria-label="' + label('close') + '">×</button></div><div class="ps-demo-stage"><div class="ps-demo-meta"><span>YOUR AGENT × PATSIGHT</span><span class="ps-demo-badge" data-ps-label="videoNote">' + label('videoNote') + '</span></div><div class="ps-demo-window" id="ps-demo-window"></div></div><div class="ps-player-controls"><input class="ps-player-progress" id="ps-player-progress" type="range" min="0" max="32" value="0" step="1" aria-label="' + label('seek') + '"><div class="ps-player-row"><button class="ps-player-toggle" type="button" id="ps-player-toggle"></button><span class="ps-player-time" id="ps-player-time"></span></div><div class="ps-player-chapters">' + ['install','key','task','result'].map((key, index) => '<button type="button" data-ps-chapter="' + index + '">' + (index + 1) + '. ' + slot(key) + '</button>').join('') + '</div></div><div class="ps-demo-footer">' + slot('footer') + '<a href="06-login.html?next=02-agent-connect.html" data-ps-label="start">' + label('start') + '</a></div></dialog>';
+  const dialogMarkup = () => '<dialog class="ps-demo-dialog" id="ps-demo-dialog" aria-labelledby="ps-demo-title"><div class="ps-demo-top"><h2 id="ps-demo-title" data-ps-label="dialogTitle">' + label('dialogTitle') + '</h2><button class="ps-close" type="button" data-ps-close aria-label="' + label('close') + '">×</button></div><div class="ps-demo-stage ps-video-stage"><video id="ps-demo-video" controls playsinline preload="metadata"></video></div></dialog>';
   const renderFrame = () => {
-    if (!dialog) return;
+    if (!dialog || !document.getElementById('ps-demo-window')) return;
     const keys = ['install', 'key', 'task', 'result'];
     const current = keys[frame];
     let content = '<div class="ps-screen-bar"><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><span class="ps-screen-dot"></span><b>' + (frame < 2 ? 'PATSIGHT / SETUP' : 'YOUR AGENT / PATSIGHT SKILL') + '</b></div>' + slot(current + 'Heading', 'h3') + slot(current + 'Desc', 'p');
@@ -174,9 +173,12 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
   };
   const updatePlayer = () => {
     if (!dialog) return;
-    document.getElementById('ps-player-progress').value = elapsed;
-    document.getElementById('ps-player-time').textContent = '00:' + String(elapsed).padStart(2, '0') + ' / 00:32';
-    document.getElementById('ps-player-toggle').textContent = label(playing ? 'pause' : elapsed === 32 ? 'replay' : 'play');
+    const progress = document.getElementById('ps-player-progress');
+    const time = document.getElementById('ps-player-time');
+    if (!progress || !time) return;
+    progress.value = elapsed;
+    time.textContent = '00:' + String(elapsed).padStart(2, '0') + ' / 00:32';
+    const toggle = document.getElementById('ps-player-toggle'); if (toggle) toggle.textContent = label(playing ? 'pause' : elapsed === 32 ? 'replay' : 'play');
   };
   const pause = () => { playing = false; clearInterval(timer); updatePlayer(); };
   const play = () => {
@@ -203,6 +205,17 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     });
   };
   const update = () => {
+    const video = document.getElementById('ps-demo-video');
+    if (video) {
+      const src = language === 'en' ? 'demo-en.mp4' : 'demo-zh.mp4';
+      const poster = language === 'en' ? 'demo-title-en.jpg?v=1217' : 'demo-title-zh.jpg?v=1217';
+      video.setAttribute('poster', poster);
+      if (video.getAttribute('src') && video.getAttribute('src') !== src) {
+        const playingNow = !video.paused;
+        video.setAttribute('src', src);
+        if (playingNow) video.play().catch(() => {});
+      }
+    }
     document.body.classList.toggle('ps-english', language === 'en');
     if (backend || page === '06-login.html') { translateTree(document.body); document.title = translate(page === '06-login.html' ? '登录演示 · PatSight' : page === '02-agent-connect.html' ? 'Agent Skill · PatSight' : 'API Key 管理 · PatSight'); }
     document.querySelectorAll('[data-ps-label]').forEach(element => { const next = label(element.dataset.psLabel); if (element.textContent !== next) element.textContent = next; });
@@ -210,7 +223,7 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     document.querySelectorAll('[data-ps-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.psLanguage === language)));
     document.querySelectorAll('nav button[aria-label="切换语言"],nav button[aria-label="Change language"]').forEach(button => button.setAttribute('aria-label', choose('切换语言', 'Change language')));
     if (backend) { const toggle = document.getElementById('rail-toggle'); const expanded = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-label', choose(expanded ? '收起侧栏' : '展开侧栏', expanded ? 'Collapse sidebar' : 'Expand sidebar')); }
-    if (dialog) { dialog.querySelector('[data-ps-close]').setAttribute('aria-label', label('close')); document.getElementById('ps-player-progress').setAttribute('aria-label', label('seek')); renderFrame(); }
+    if (dialog) { dialog.querySelector('[data-ps-close]').setAttribute('aria-label', label('close')); const seek = document.getElementById('ps-player-progress'); if (seek) seek.setAttribute('aria-label', label('seek')); renderFrame(); }
     if (page === '03-api-keys.html' && typeof renderKeys === 'function') renderKeys();
     updateLinks();
   };
@@ -226,6 +239,16 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
   const openDemo = button => {
     trigger = button;
     pause();
+    const video = document.getElementById('ps-demo-video');
+    if (video) {
+      const src = language === 'en' ? 'demo-en.mp4' : 'demo-zh.mp4';
+      const poster = language === 'en' ? 'demo-title-en.jpg?v=1217' : 'demo-title-zh.jpg?v=1217';
+      if (video.getAttribute('src') !== src) video.setAttribute('src', src);
+      video.setAttribute('poster', poster);
+      dialog.showModal();
+      video.play().catch(() => {});
+      return;
+    }
     elapsed = 0;
     frame = 0;
     renderFrame();
@@ -245,11 +268,11 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
     if (['01-home.html','02-agent-connect.html','05-agent-intro.html'].includes(page)) {
       document.body.insertAdjacentHTML('beforeend', dialogMarkup());
       dialog = document.getElementById('ps-demo-dialog');
-      dialog.addEventListener('close', () => { pause(); if (trigger && trigger.isConnected) trigger.focus(); });
+      dialog.addEventListener('close', () => { pause(); const video = document.getElementById('ps-demo-video'); if (video) video.pause(); if (trigger && trigger.isConnected) trigger.focus(); });
       dialog.querySelector('[data-ps-close]').onclick = () => dialog.close();
       dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close(); } });
-      document.getElementById('ps-player-toggle').onclick = () => playing ? pause() : play();
-      document.getElementById('ps-player-progress').oninput = event => { elapsed = Number(event.target.value); frame = Math.min(3, Math.floor(elapsed / 8)); if (elapsed === 32) pause(); renderFrame(); };
+      const toggleButton = document.getElementById('ps-player-toggle'); if (toggleButton) toggleButton.onclick = () => playing ? pause() : play();
+      const progressInput = document.getElementById('ps-player-progress'); if (progressInput) progressInput.oninput = event => { elapsed = Number(event.target.value); frame = Math.min(3, Math.floor(elapsed / 8)); if (elapsed === 32) pause(); renderFrame(); };
       document.querySelectorAll('[data-ps-chapter]').forEach(button => button.onclick = () => { elapsed = Number(button.dataset.psChapter) * 8; frame = Number(button.dataset.psChapter); renderFrame(); });
       document.querySelectorAll('[data-ps-open]').forEach(button => button.onclick = () => openDemo(button));
     }
@@ -318,7 +341,7 @@ body.connect,body.keys,body.demo{background:#dae4ff}.product-layout{display:flex
           <path d="M9.61714 13.8337V9.83366H11.2695C11.569 9.83366 11.8274 9.89225 12.0449 10.0094C12.2636 10.1253 12.4322 10.2874 12.5507 10.4958C12.6692 10.7028 12.7285 10.9437 12.7285 11.2184C12.7285 11.4945 12.6679 11.736 12.5468 11.943C12.427 12.1488 12.2558 12.3083 12.0332 12.4215C11.8105 12.5348 11.5462 12.5915 11.2402 12.5915H10.2207V11.8298H11.0605C11.2063 11.8298 11.3281 11.8044 11.4257 11.7536C11.5247 11.7028 11.5996 11.6318 11.6503 11.5407C11.7011 11.4482 11.7265 11.3408 11.7265 11.2184C11.7265 11.0947 11.7011 10.988 11.6503 10.8981C11.5996 10.807 11.5247 10.7367 11.4257 10.6872C11.3268 10.6377 11.205 10.613 11.0605 10.613H10.5839V13.8337H9.61714Z" fill="currentColor"/>
           <path d="M8.04634 9.83366H9.01118V12.4137C9.01118 12.7119 8.94022 12.9717 8.79829 13.193C8.65636 13.4131 8.45845 13.5837 8.20454 13.7048C7.95063 13.8245 7.65571 13.8844 7.31977 13.8844C6.97993 13.8844 6.68306 13.8245 6.42915 13.7048C6.17524 13.5837 5.97798 13.4131 5.83735 13.193C5.69673 12.9717 5.62641 12.7119 5.62641 12.4137V9.83366H6.59321V12.3298C6.59321 12.4678 6.62316 12.5908 6.68305 12.6989C6.74425 12.807 6.82954 12.8916 6.93891 12.9528C7.04829 13.014 7.17524 13.0446 7.31977 13.0446C7.4643 13.0446 7.59061 13.014 7.69868 12.9528C7.80805 12.8916 7.89334 12.807 7.95454 12.6989C8.01574 12.5908 8.04634 12.4678 8.04634 12.3298V9.83366Z" fill="currentColor"/>
           <path d="M5.01948 9.83366V13.8337H4.05268V9.83366H5.01948Z" fill="currentColor"/>
-          </svg><span>IUPACExtract</span></button><button class="rail-link" title="用户中心" aria-label="用户中心" onclick="toast('此处保留原产品入口位置，当前仅演示 Agent Skill')"><svg fill="currentColor" t="1746584357724" class="icon" viewBox="0 0 1066 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5101" width="24" height="24"><path d="M855.68 0h-682.666667c-95.573333 0-170.666667 75.093333-170.666666 170.666667v682.666666c0 95.573333 75.093333 170.666667 170.666666 170.666667h682.666667c95.573333 0 170.666667-75.093333 170.666667-170.666667V170.666667c0-95.573333-75.093333-170.666667-170.666667-170.666667z m102.4 853.333333c0 54.613333-47.786667 102.4-102.4 102.4h-682.666667c-54.613333 0-102.4-47.786667-102.4-102.4V170.666667c0-54.613333 47.786667-102.4 102.4-102.4h682.666667c54.613333 0 102.4 47.786667 102.4 102.4v682.666666z" p-id="5102" fill="currentColor"></path><path d="M719.146667 375.466667c0-116.053333-88.746667-204.8-204.8-204.8-116.053333 0-204.8 88.746667-204.8 204.8 0 61.44 27.306667 116.053333 68.266666 157.013333-122.88 40.96-204.8 157.013333-204.8 286.72 0 20.48 13.653333 34.133333 34.133334 34.133333 20.48 0 34.133333-13.653333 34.133333-34.133333 0-129.706667 109.226667-238.933333 238.933333-238.933333h34.133334c116.053333 0 204.8-88.746667 204.8-204.8z m-204.8 136.533333a136.96 136.96 0 0 1-136.533334-136.533333c0-75.093333 61.44-136.533333 136.533334-136.533334 75.093333 0 136.533333 61.44 136.533333 136.533334 0 75.093333-61.44 136.533333-136.533333 136.533333z m273.066666 102.4h-204.8c-20.48 0-34.133333 13.653333-34.133333 34.133333 0 20.48 13.653333 34.133333 34.133333 34.133334h204.8c20.48 0 34.133333-13.653333 34.133334-34.133334 0-20.48-13.653333-34.133333-34.133334-34.133333z m0 136.533333h-204.8c-20.48 0-34.133333 13.653333-34.133333 34.133334 0 20.48 13.653333 34.133333 34.133333 34.133333h204.8c20.48 0 34.133333-13.653333 34.133334-34.133333 0-20.48-13.653333-34.133333-34.133334-34.133334z" p-id="5103" fill="currentColor"></path></svg><span>用户中心</span></button><a class="rail-link active" href="02-agent-connect.html" title="Agent Skill" aria-label="Agent Skill" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v4m6-4v4M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v3a2 2 0 0 1-2 2H7"/></svg><span>Agent Skill</span></a><button class="rail-link" title="帮助中心" aria-label="帮助中心" onclick="toast('此处保留原产品入口位置，当前仅演示 Agent Skill')"><svg fill="currentColor" t="1746584414995" class="icon" viewBox="0 0 1066 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5244" width="24" height="24"><path d="M898.346667 170.666667h-768c-46.933333 0-85.333333 38.4-85.333334 85.333333v554.666667c0 46.933333 38.4 85.333333 85.333334 85.333333h768c46.933333 0 85.333333-38.4 85.333333-85.333333V256c0-46.933333-38.4-85.333333-85.333333-85.333333z m0 597.333333c0 23.466667-19.2 42.666667-42.666667 42.666667h-341.333333V256h341.333333c23.466667 0 42.666667 19.2 42.666667 42.666667v469.333333z m-74.666667-362.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z m0 106.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z m0 106.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z" p-id="5245" fill="currentColor"></path></svg><span>帮助中心</span></button></nav><div class="rail-avatar" title="演示用户">研</div></aside><div class="workspace"><main class="module-canvas"><header class="module-heading"><div><div class="eyebrow">AGENT SKILL</div><h1>Agent Skill</h1><p class="muted">一条 Agent Skill 覆盖 PatSight、MolValley、SAR Insight。</p></div><div class="row"><span class="tag">研发团队 · 演示租户</span></div></header><nav class="module-tabs" aria-label="Agent Skill 页签"><a class="module-tab " href="02-agent-connect.html" >接入配置</a><a class="module-tab active" href="03-api-keys.html" aria-current=page>API Key 管理</a></nav><div class="module-content"><div class="simple-heading"><div><h2>API Key 管理</h2><p class="muted small">API Key 用于在代码或 Agent 中调用 PatSight 能力。请妥善保管，不要在公开代码中暴露 Key。</p></div><button class="primary" id="new-key">＋ 创建新 Key</button></div>
+          </svg><span>IUPACExtract</span></button><button class="rail-link" title="用户中心" aria-label="用户中心" onclick="toast('此处保留原产品入口位置，当前仅演示 Agent Skill')"><svg fill="currentColor" t="1746584357724" class="icon" viewBox="0 0 1066 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5101" width="24" height="24"><path d="M855.68 0h-682.666667c-95.573333 0-170.666667 75.093333-170.666666 170.666667v682.666666c0 95.573333 75.093333 170.666667 170.666666 170.666667h682.666667c95.573333 0 170.666667-75.093333 170.666667-170.666667V170.666667c0-95.573333-75.093333-170.666667-170.666667-170.666667z m102.4 853.333333c0 54.613333-47.786667 102.4-102.4 102.4h-682.666667c-54.613333 0-102.4-47.786667-102.4-102.4V170.666667c0-54.613333 47.786667-102.4 102.4-102.4h682.666667c54.613333 0 102.4 47.786667 102.4 102.4v682.666666z" p-id="5102" fill="currentColor"></path><path d="M719.146667 375.466667c0-116.053333-88.746667-204.8-204.8-204.8-116.053333 0-204.8 88.746667-204.8 204.8 0 61.44 27.306667 116.053333 68.266666 157.013333-122.88 40.96-204.8 157.013333-204.8 286.72 0 20.48 13.653333 34.133333 34.133334 34.133333 20.48 0 34.133333-13.653333 34.133333-34.133333 0-129.706667 109.226667-238.933333 238.933333-238.933333h34.133334c116.053333 0 204.8-88.746667 204.8-204.8z m-204.8 136.533333a136.96 136.96 0 0 1-136.533334-136.533333c0-75.093333 61.44-136.533333 136.533334-136.533334 75.093333 0 136.533333 61.44 136.533333 136.533334 0 75.093333-61.44 136.533333-136.533333 136.533333z m273.066666 102.4h-204.8c-20.48 0-34.133333 13.653333-34.133333 34.133333 0 20.48 13.653333 34.133333 34.133333 34.133334h204.8c20.48 0 34.133333-13.653333 34.133334-34.133334 0-20.48-13.653333-34.133333-34.133334-34.133333z m0 136.533333h-204.8c-20.48 0-34.133333 13.653333-34.133333 34.133334 0 20.48 13.653333 34.133333 34.133333 34.133333h204.8c20.48 0 34.133333-13.653333 34.133334-34.133333 0-20.48-13.653333-34.133333-34.133334-34.133334z" p-id="5103" fill="currentColor"></path></svg><span>用户中心</span></button><a class="rail-link active" href="02-agent-connect.html" title="Agent Skill" aria-label="Agent Skill" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v4m6-4v4M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v3a2 2 0 0 1-2 2H7"/></svg><span>Agent Skill</span></a><button class="rail-link" title="帮助中心" aria-label="帮助中心" onclick="toast('此处保留原产品入口位置，当前仅演示 Agent Skill')"><svg fill="currentColor" t="1746584414995" class="icon" viewBox="0 0 1066 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5244" width="24" height="24"><path d="M898.346667 170.666667h-768c-46.933333 0-85.333333 38.4-85.333334 85.333333v554.666667c0 46.933333 38.4 85.333333 85.333334 85.333333h768c46.933333 0 85.333333-38.4 85.333333-85.333333V256c0-46.933333-38.4-85.333333-85.333333-85.333333z m0 597.333333c0 23.466667-19.2 42.666667-42.666667 42.666667h-341.333333V256h341.333333c23.466667 0 42.666667 19.2 42.666667 42.666667v469.333333z m-74.666667-362.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z m0 106.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z m0 106.666667h-234.666667c-17.493333 0-32 14.506667-32 32s14.506667 32 32 32h234.666667c17.493333 0 32-14.506667 32-32s-14.506667-32-32-32z" p-id="5245" fill="currentColor"></path></svg><span>帮助中心</span></button></nav><div class="rail-avatar" title="演示用户">研</div></aside><div class="workspace"><main class="module-canvas"><header class="module-heading"><div><div class="eyebrow">AGENT SKILL</div><h1>Agent Skill</h1></div><div class="row"><span class="tag">研发团队 · 演示租户</span></div></header><nav class="module-tabs" aria-label="Agent Skill 页签"><a class="module-tab " href="02-agent-connect.html" >接入配置</a><a class="module-tab active" href="03-api-keys.html" aria-current=page>API Key 管理</a></nav><div class="module-content"><div class="simple-heading"><div><h2>API Key 管理</h2><p class="muted small">API Key 用于在代码或 Agent 中调用 PatSight 能力。请妥善保管，不要在公开代码中暴露 Key。</p></div><button class="primary" id="new-key">＋ 创建新 Key</button></div>
 <div class="simple-table"><div class="table-wrap"><table><thead><tr><th>名称</th><th>Key</th><th>创建日期</th><th>最近使用日期</th><th>操作</th></tr></thead><tbody id="key-rows"></tbody></table></div><div id="keys-empty" class="empty" hidden>暂无 API Key，点击“创建新 Key”开始。</div></div>
 <dialog id="create-dialog" aria-labelledby="create-title"><h2 id="create-title">创建新 Key</h2><form id="create-form"><label for="key-name">名称</label><input id="key-name" required maxlength="40" placeholder="例如：研发 Agent"><div class="actions"><button type="button" data-close>取消</button><button type="submit" class="primary">创建</button></div></form></dialog>
 <dialog id="created-dialog" aria-labelledby="created-title"><h2 id="created-title">Key 已创建</h2><div class="code"><pre id="created-value"></pre><button data-copy="created-value" aria-label="复制新 Key">复制</button></div><p class="small muted">仅为演示值。请勿在此原型输入或保存真实密钥。</p><div class="actions"><button class="primary" data-close>完成</button></div></dialog>
@@ -339,4 +362,31 @@ function renderKeys(){const target=document.getElementById('key-rows');target.re
 document.getElementById('new-key').onclick=()=>{document.getElementById('create-form').reset();document.getElementById('create-dialog').showModal()};
 document.getElementById('create-form').onsubmit=event=>{event.preventDefault();const name=document.getElementById('key-name').value.trim();if(!name){toast('请输入名称');return}const token='demo_only_'+Date.now().toString(36)+'_'+nextKeyId;demoKeys.unshift({id:nextKeyId++,name,token,created:'2026-11-01',used:'—'});renderKeys();document.getElementById('create-dialog').close();document.getElementById('created-value').textContent=token;document.getElementById('created-dialog').showModal()};
 document.getElementById('edit-form').onsubmit=event=>{event.preventDefault();const name=document.getElementById('edit-name').value.trim();if(!name){toast('请输入名称');return}const item=demoKeys.find(item=>item.id===selectedKey);item.name=name;item.demoName=false;renderKeys();document.getElementById('edit-dialog').close();toast('名称已更新（演示）')};document.getElementById('confirm-revoke').onclick=()=>{demoKeys=demoKeys.filter(item=>item.id!==selectedKey);renderKeys();document.getElementById('revoke-dialog').close();toast('Key 已删除（演示）')};renderKeys();
-</script></body></html>
+</script>
+<style id="demo-title-bg">
+.ps-case-feature{grid-template-columns:minmax(0,1.15fr) minmax(300px,560px);align-items:center}
+.ps-backend.ps-cases{width:100%;max-width:none;margin:28px 0 8px;padding:0}
+.ps-backend .ps-case-feature{grid-template-columns:minmax(0,1.22fr) minmax(340px,1fr);align-items:center}
+.ps-backend .ps-case-copy{display:flex;flex-direction:column;justify-content:center;align-self:center;padding:28px 36px}
+.ps-case-poster{align-self:center !important;aspect-ratio:16/9 !important;width:100%;height:auto !important;min-height:0 !important;padding:0 !important;background:#e8f6fc url("demo-title-zh.jpg?v=1217") center top / cover no-repeat !important}
+body.ps-english .ps-case-poster{background-image:url("demo-title-en.jpg?v=1217") !important}
+.ps-poster-screen{display:none !important}
+.ps-poster-overlay{position:absolute;right:20px;bottom:18px;left:auto;transform:none;width:auto;padding:0;border-radius:0;background:none;box-shadow:none}.ps-play-icon{width:54px !important;height:54px !important;font-size:18px !important;box-shadow:0 8px 22px #14315f2e}.ps-poster-caption{display:none !important}.ps-case-copy .ps-prompt{margin-bottom:0}
+.ps-poster-caption strong,.ps-poster-caption small{color:#14315f;text-shadow:none}
+.ps-demo-dialog{width:min(760px,calc(100vw - 32px),calc((100dvh - 160px) * 4 / 3)) !important;max-width:760px !important}
+.ps-video-stage{aspect-ratio:4/3;padding:0 !important;background:#071422 !important;overflow:hidden}.ps-video-stage video{width:100%;height:100%;display:block;object-fit:contain;background:#071422}
+.ps-demo-window{max-width:none;width:100%;min-height:0 !important;flex:1;overflow:auto}
+.ps-player-row{justify-content:flex-end}
+.ps-player-controls{padding-bottom:16px}
+@media(max-width:1200px){
+  .usage-steps .grid2>div{align-items:center;justify-content:center;text-align:center}
+  .usage-steps h3{justify-content:center}
+  .usage-steps .step-button{align-self:center}
+}
+@media(max-width:720px){
+  .ps-case-feature,.ps-backend .ps-case-feature{grid-template-columns:1fr}
+  .ps-backend .ps-case-poster{height:auto !important;aspect-ratio:16/9 !important}
+}
+</style>
+
+</body></html>
