@@ -13,14 +13,14 @@
   saveLocale();
   document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
   const pairs = [
-    ['Agent 集成', 'Agent integration'], ['接入配置', 'Setup'], ['API Key 管理', 'API keys'],
-    ['将 PatSight 配置到你自己的 Agent，统一管理租户访问凭据。', 'Connect PatSight to your own Agent and manage your tenant API keys.'],
+    ['Agent Skill', 'Agent Skill'], ['接入配置', 'Setup'], ['API Key 管理', 'API keys'],
+    ['一条 Agent Skill 覆盖 PatSight、MolValley、SAR Insight。', 'One Agent Skill covers PatSight, MolValley and SAR Insight.'],
     ['研发团队 · 演示租户', 'R&D team · Demo tenant'], ['首页', 'Home'], ['用户中心', 'User center'], ['帮助中心', 'Help center'], ['演示用户', 'Demo user'], ['研', 'D'], ['PatSight 官网', 'PatSight website'],
-    ['产品模块', 'Product modules'], ['Agent 集成页签', 'Agent integration tabs'], ['展开侧栏', 'Expand sidebar'], ['收起侧栏', 'Collapse sidebar'],
-    ['将 PatSight 接入你的 Agent', 'Connect PatSight to your Agent'],
-    ['复制安装说明并配置 API Key，即可在自己的 Agent 中按需调用。任务与结果仍可在 PatSight 中查看。', 'Copy the installation instructions and configure an API key to call PatSight from your Agent. Tasks and results remain available in PatSight.'],
-    ['PATSIGHT 使用步骤', 'PATSIGHT GETTING STARTED'], ['复制安装说明', 'Copy instructions'], ['配置 API Key', 'Configure API key'],
-    ['发送给你的 Agent，按说明安装统一 PatSight Skill。', 'Send the instructions to your Agent to install the unified PatSight Skill.'],
+    ['产品模块', 'Product modules'], ['Agent Skill 页签', 'Agent Skill tabs'], ['展开侧栏', 'Expand sidebar'], ['收起侧栏', 'Collapse sidebar'],
+    ['在 AI Agent 中调用这些能力', 'Use these capabilities in your AI Agent'],
+    ['复制安装说明并配置 API Key，即可在自己的 Agent 中按需调用。任务与结果仍可在对应模块中查看。', 'Copy the installation instructions and configure an API key to call these capabilities from your AI Agent. Tasks and results remain available in the corresponding module.'],
+    ['使用步骤', 'GETTING STARTED'], ['复制安装说明', 'Copy instructions'], ['配置 API Key', 'Configure API key'],
+    ['发送给你的 Agent，按说明安装 Agent Skill。', 'Send the instructions to your Agent to install the Agent Skill.'],
     ['前往 API Key 管理创建 Key，并在本地环境配置。', 'Create an API key in API keys and configure it in your local environment.'],
     ['提供的能力', 'Available capabilities'], ['结构与活性提取', 'Structures and activities'], ['合成路线 / 反应提取', 'Synthesis / reaction extraction'], ['MolVision 结构识别', 'MolVision recognition'],
     ['从专利中提取化合物结构与活性数据，便于后续分析。', 'Extract compound structures and activity data from patents for downstream analysis.'],
@@ -35,16 +35,16 @@
     ['例如：研发 Agent', 'e.g. Research Agent'], ['编辑名称', 'Rename'], ['保存', 'Save'], ['删除这个 Key？', 'Delete this key?'], ['删除', 'Delete'], ['确认删除', 'Confirm deletion'],
     ['后，将无法再使用该 Key 调用服务。', 'will no longer be usable to call the service.'],
     ['本页仅演示删除。真实撤销生效与在途任务处理规则待确认。', 'Deletion is simulated. Production revocation and in-flight task handling remain to be confirmed.'],
-    ['此处保留原产品入口位置，当前仅演示 Agent 集成', 'Original product entry. This prototype only demonstrates Agent integration.'],
+    ['此处保留原产品入口位置，当前仅演示 Agent Skill', 'Original product entry. This prototype only demonstrates Agent Skill.'],
     ['已复制', 'Copied'], ['浏览器未允许复制，请手动选择文本复制', 'Clipboard access is unavailable. Select the text and copy it manually.'],
     ['请输入名称', 'Enter a name'], ['名称已更新（演示）', 'Name updated (demo)'], ['Key 已删除（演示）', 'Key deleted (demo)'],
     ['研发 Agent', 'Research Agent'], ['本地调试', 'Local testing'], ['复制 Key', 'Copy key'], ['删除 Key', 'Delete key'],
-    ['登录后继续', 'Log in to continue'], ['模拟登录并继续', 'Simulate login and continue'], ['返回 Agent 介绍', 'Back to Agent overview'],
+    ['登录后继续', 'Log in to continue'], ['模拟登录并继续', 'Simulate login and continue'], ['返回 Agent Skill', 'Back to Agent Skill'],
     ['这是登录流程演示，不是真实登录页，不收集账号、密码或密钥。正式上线时接入现有登录系统，并在登录成功后返回目标页面。', 'This is a login flow demo, not real authentication. It does not collect accounts, passwords or API keys. Production will use the existing login system and return to the selected page.'],
     ['登录后进入 PatSight 工作台，查看任务与结果。', 'Continue to the PatSight workspace to view tasks and results.'],
     ['登录后进入 API Key 管理，创建和配置租户凭据。', 'Continue to API keys to create and configure tenant credentials.'],
     ['登录后进入接入配置，获取并复制安装说明。', 'Continue to Setup to get and copy installation instructions.'],
-    ['登录演示 · PatSight', 'Login demo · PatSight'], ['Agent 集成配置 · PatSight', 'Agent setup · PatSight'], ['API Key 管理 · PatSight', 'API keys · PatSight'], ['切换语言', 'Change language']
+    ['登录演示 · PatSight', 'Login demo · PatSight'], ['Agent Skill · PatSight', 'Agent Skill · PatSight'], ['API Key 管理 · PatSight', 'API keys · PatSight'], ['切换语言', 'Change language']
   ];
   const translations = new Map(pairs);
   const textRecords = new WeakMap();
@@ -60,7 +60,7 @@
     caseTitle: ['一句话，整理专利中的结构与活性', 'Turn a patent into structured compound and activity data'],
     summary: ['让 Agent 调用 PatSight，提取化合物结构与活性数据，并整理成便于核对的结果。', 'Ask your Agent to use PatSight to extract compound structures and activity data into results you can review.'],
     prompt: ['“请调用 PatSight，提取这篇专利中的化合物结构与活性数据，并保留来源。”', '“Use PatSight to extract compound structures and activity data from this patent, keeping the source references.”'],
-    install: ['安装 Skill', 'Install Skill'], key: ['配置 Key', 'Configure key'], task: ['发起任务', 'Run a task'], result: ['查看结果', 'Review results'],
+    install: ['安装 Agent Skill', 'Install Agent Skill'], key: ['配置 Key', 'Configure key'], task: ['发起任务', 'Run a task'], result: ['查看结果', 'Review results'],
     watch: ['观看演示', 'Watch demo'], watchFull: ['查看完整演示', 'View full demo'],
     posterPrompt: ['提取这篇专利中的结构与活性数据', 'Extract compound and activity data from this patent'],
     ready: ['结果已整理 · 示例数据', 'Results ready · Sample data'], compound: ['化合物', 'Compound'], activity: ['活性', 'Activity'], source: ['来源', 'Source'],
@@ -68,10 +68,10 @@
     reaction: ['反应信息整理', 'Organize reaction information'], reactionDesc: ['从专利中整理反应信息及相关结构，便于核对与后续分析。', 'Organize reaction information and associated structures from a patent for review.'], reactionNote: ['场景示意 · 路线覆盖以实际支持为准', 'Illustrative scenario · Route coverage depends on availability'],
     vision: ['图片转分子结构', 'Convert an image to a molecular structure'], visionDesc: ['通过 MolVision 识别单分子结构图片，转为可继续处理的结构信息。', 'Use MolVision to recognize an individual molecular structure in an image.'], visionNote: ['场景示意 · Agent 调用入口待确认', 'Illustrative scenario · Agent access is not yet confirmed'],
     iupac: ['IUPAC 名称提取', 'Extract IUPAC names'], iupacDesc: ['整理专利中的 IUPAC 名称及相关分子结构，减少人工摘录。', 'Organize IUPAC names and associated molecular structures from patents.'], iupacNote: ['场景示意 · 非真实运行结果', 'Illustrative scenario · Not live results'],
-    dialogTitle: ['PatSight Skill：从接入到结果', 'PatSight Skill: from setup to results'], close: ['关闭演示', 'Close demo'],
+    dialogTitle: ['Agent Skill：从接入到结果', 'Agent Skill: from setup to results'], close: ['关闭演示', 'Close demo'],
     pause: ['暂停', 'Pause'], play: ['播放', 'Play'], replay: ['重新播放', 'Replay'], seek: ['演示进度', 'Demo progress'],
     footer: ['仅为流程占位演示，未执行安装、真实计算或扣费。', 'Storyboard placeholder only. No installation, live computation or billing occurs.'],
-    start: ['获取安装说明 →', 'Get instructions →'], installHeading: ['将 PatSight Skill 安装到你的 Agent', 'Install PatSight Skill in your Agent'],
+    start: ['获取安装说明 →', 'Get instructions →'], installHeading: ['将 Agent Skill 安装到你的 AI Agent', 'Install the Agent Skill in your AI Agent'],
     installDesc: ['将正式安装说明交给支持执行工具的 Agent，按说明完成安装。此处仅展示流程，不提供安装命令。', 'Give the official instructions to an Agent that supports tool execution. This placeholder does not provide installation commands.'],
     installSuccess: ['✓ 安装完成（流程示意）', '✓ Installation complete (illustration)'],
     keyHeading: ['在本地配置 API Key', 'Configure an API key locally'], keyDesc: ['在 API Key 管理中创建 Key，并按正式说明在本地配置。不要把真实 Key 发到对话中。', 'Create a key in API keys and configure it locally using the official instructions. Never paste real keys into chat.'], keySuccess: ['✓ 本地配置完成（流程示意）', '✓ Local configuration complete (illustration)'],
@@ -166,7 +166,7 @@
   };
   const update = () => {
     document.body.classList.toggle('ps-english', language === 'en');
-    if (backend || page === '06-login.html') { translateTree(document.body); document.title = translate(page === '06-login.html' ? '登录演示 · PatSight' : page === '02-agent-connect.html' ? 'Agent 集成配置 · PatSight' : 'API Key 管理 · PatSight'); }
+    if (backend || page === '06-login.html') { translateTree(document.body); document.title = translate(page === '06-login.html' ? '登录演示 · PatSight' : page === '02-agent-connect.html' ? 'Agent Skill · PatSight' : 'API Key 管理 · PatSight'); }
     document.querySelectorAll('[data-ps-label]').forEach(element => { const next = label(element.dataset.psLabel); if (element.textContent !== next) element.textContent = next; });
     document.querySelectorAll('[data-ps-open]').forEach(button => button.setAttribute('aria-label', label('watchFull')));
     document.querySelectorAll('[data-ps-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.psLanguage === language)));
@@ -216,7 +216,7 @@
       document.querySelectorAll('[data-ps-open]').forEach(button => button.onclick = () => openDemo(button));
     }
     document.querySelectorAll('[data-ps-language]').forEach(button => button.onclick = () => setLanguage(button.dataset.psLanguage));
-    if (page === '02-agent-connect.html') document.getElementById('copy-skill').onclick = () => copyText(choose(installationDraft, 'Install the unified PatSight Skill and existing PatSight CLI using the official instructions. Configure your tenant API key securely in your local environment.\n\nProduct review draft only: verified installation resources and key authentication specifications are not yet available. Do not invent installation commands.\n\nConfirm inputs, capability and possible tenant Credits costs before submitting computations. Query existing task IDs without resubmitting. Preserve sources and assay conditions; never invent results or billing. MolVision Agent access and route coverage remain to be confirmed. Never request or display real keys in chat.'));
+    if (page === '02-agent-connect.html') document.getElementById('copy-skill').onclick = () => copyText(choose(installationDraft, 'Install the Agent Skill and the existing PatSight CLI using the official instructions. Configure your tenant API key securely in your local environment.\n\nProduct review draft only: verified installation resources and key authentication specifications are not yet available. Do not invent installation commands.\n\nConfirm inputs, capability and possible tenant Credits costs before submitting computations. Query existing task IDs without resubmitting. Preserve sources and assay conditions; never invent results or billing. MolVision Agent access and route coverage remain to be confirmed. Never request or display real keys in chat.'));
     if (backend) { const toggle = document.getElementById('rail-toggle'); toggle.addEventListener('click', () => toggle.setAttribute('aria-label', choose(toggle.getAttribute('aria-expanded') === 'true' ? '收起侧栏' : '展开侧栏', toggle.getAttribute('aria-expanded') === 'true' ? 'Collapse sidebar' : 'Expand sidebar'))); }
     if (page === '06-login.html') document.getElementById('continue').onclick = () => { const requested = parameters.get('next'); const target = ['02-agent-connect.html','03-api-keys.html','04-task-demo.html'].includes(requested) ? requested : '02-agent-connect.html'; location.href = target + '?lang=' + language; };
     update();
@@ -242,4 +242,4 @@
 })();
 
 </script>
-</head><body><main class="card"><a class="brand" href="01-home.html">PatSight</a><h1>登录后继续</h1><p id="destination">获取安装说明并配置你的 Agent。</p><p class="note">这是登录流程演示，不是真实登录页，不收集账号、密码或密钥。正式上线时接入现有登录系统，并在登录成功后返回目标页面。</p><button id="continue" class="action">模拟登录并继续</button><a class="back" href="05-agent-intro.html">返回 Agent 介绍</a></main><script>const requested=new URLSearchParams(location.search).get('next');const target=['02-agent-connect.html','03-api-keys.html','04-task-demo.html'].includes(requested)?requested:'02-agent-connect.html';document.getElementById('destination').textContent=target==='04-task-demo.html'?'登录后进入 PatSight 工作台，查看任务与结果。':target==='03-api-keys.html'?'登录后进入 API Key 管理，创建和配置租户凭据。':'登录后进入接入配置，获取并复制安装说明。';document.getElementById('continue').onclick=()=>location.href=target;</script></body></html>
+</head><body><main class="card"><a class="brand" href="01-home.html">PatSight</a><h1>登录后继续</h1><p id="destination">获取安装说明并配置你的 Agent。</p><p class="note">这是登录流程演示，不是真实登录页，不收集账号、密码或密钥。正式上线时接入现有登录系统，并在登录成功后返回目标页面。</p><button id="continue" class="action">模拟登录并继续</button><a class="back" href="05-agent-intro.html">返回 Agent Skill</a></main><script>const requested=new URLSearchParams(location.search).get('next');const target=['02-agent-connect.html','03-api-keys.html','04-task-demo.html'].includes(requested)?requested:'02-agent-connect.html';document.getElementById('destination').textContent=target==='04-task-demo.html'?'登录后进入 PatSight 工作台，查看任务与结果。':target==='03-api-keys.html'?'登录后进入 API Key 管理，创建和配置租户凭据。':'登录后进入接入配置，获取并复制安装说明。';document.getElementById('continue').onclick=()=>location.href=target;</script></body></html>
