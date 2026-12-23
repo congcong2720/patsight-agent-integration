@@ -1,0 +1,46 @@
+html:has(.ps-gallery[open]), body:has(.ps-gallery[open]) { overflow: hidden; }
+.ps-demo-dialog.ps-gallery {
+  --bar-height: clamp(40px, 8dvh, 60px);
+  box-sizing: border-box;
+  width: min(1120px, calc(100vw - 24px), calc((88dvh - 2 * var(--bar-height) - 2px) * 4 / 3 + 2px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: 88dvh !important;
+  overflow: hidden;
+  container-type: inline-size;
+  margin: auto;
+}
+.ps-gallery .ps-demo-top, .ps-gallery .ps-gallery-nav { box-sizing: border-box; height: var(--bar-height); padding: 0 16px; }
+.ps-gallery .ps-demo-top { gap: 10px; }
+.ps-gallery .ps-demo-top h2 { font-size: 16px; }
+.ps-gallery-view { aspect-ratio: 4/3; overflow: hidden; overscroll-behavior: contain; background: #e6f6ff; }
+.ps-gallery-view.enlarged { overflow: auto; scrollbar-width: none; }
+.ps-gallery-view::-webkit-scrollbar { display: none; }
+.ps-gallery-view img { display: block; width: 100%; height: auto; max-width: none; cursor: zoom-in; }
+.ps-gallery-view.enlarged img { width: max(1280px, 160%); cursor: zoom-out; }
+.ps-gallery-nav { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ps-gallery-nav button {
+  font-weight: 500;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 15px;
+  border: 0;
+  border-radius: 8px;
+  color: #435878;
+  padding: 0 14px;
+  height: 36px;
+  cursor: pointer;
+  background: transparent;
+}
+.ps-gallery-nav button[data-move] { font: 26px/1 Arial,sans-serif; width: 36px; padding: 0; background: #f2f5fa; }
+.ps-gallery-nav button:first-child { margin-right: auto; }
+.ps-gallery-nav button:last-child { margin-left: auto; }
+.ps-gallery-nav button:hover { background: #e6efff; color: #1343d4; }
+.ps-gallery-nav button[aria-current="step"] { background: #1343d4; color: white; }
+.ps-gallery-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container (max-width: 560px) {
+  .ps-gallery .ps-demo-top { padding: 0 8px; gap: 5px; }
+  .ps-gallery .ps-demo-top h2 { font-size: 13px; }
+  .ps-gallery .ps-gallery-nav { gap: 2px; padding: 0 4px; }
+  .ps-gallery-nav button { padding: 0 4px; font-size: clamp(11px, 3.4cqw, 14px); }
+  .ps-gallery-nav button[data-move] { width: 28px; }
+}
